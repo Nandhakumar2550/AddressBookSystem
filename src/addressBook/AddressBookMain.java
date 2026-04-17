@@ -42,13 +42,12 @@ public class AddressBookMain {
                 break;
         }
 
-        // UC9 → view by city
-        System.out.print("\nEnter city to view: ");
-        ab.viewByCity(sc.nextLine());
+        // UC10 → count
+        System.out.print("\nEnter city to count: ");
+        ab.countByCity(sc.nextLine());
 
-        // UC9 → view by state
-        System.out.print("\nEnter state to view: ");
-        ab.viewByState(sc.nextLine());
+        System.out.print("\nEnter state to count: ");
+        ab.countByState(sc.nextLine());
 
         sc.close();
     }
