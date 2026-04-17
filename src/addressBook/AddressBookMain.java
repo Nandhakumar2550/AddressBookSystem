@@ -7,11 +7,16 @@ public class AddressBookMain {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-        AddressBook ab = new AddressBook();
+        AddressBookSystem system = new AddressBookSystem(); // NEW
 
-        System.out.println("Welcome to Address Book");
+        System.out.print("Enter AddressBook Name: ");
+        String bookName = sc.nextLine();
 
-        // loop → add multiple contacts
+        system.addAddressBook(bookName); // create book
+
+        AddressBook ab = system.getAddressBook(bookName); // get book
+
+        // add contacts (same as UC5)
         while (true) {
 
             System.out.print("Enter First Name: ");
@@ -28,17 +33,15 @@ public class AddressBookMain {
 
             Contact c = new Contact(first, last, "", city, "", "", phone, "");
 
-            ab.addContact(c); // add to list
+            ab.addContact(c);
 
             System.out.print("Add another? (yes/no): ");
-            String choice = sc.nextLine();
-
-            if (choice.equalsIgnoreCase("no"))
+            if (sc.nextLine().equalsIgnoreCase("no"))
                 break;
         }
 
-        System.out.println("\nAll Contacts:");
-        ab.display(); // display all
+        System.out.println("\nContacts in " + bookName + ":");
+        ab.display();
 
         sc.close();
     }
