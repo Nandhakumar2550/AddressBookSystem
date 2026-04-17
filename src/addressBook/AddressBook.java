@@ -1,36 +1,26 @@
 package addressBook;
 
+import java.util.ArrayList; // New → collection
+
 public class AddressBook {
 
-    Contact contact;
+    // NEW → list to store multiple contacts
+    ArrayList<Contact> contacts = new ArrayList<>();
 
+    // add contact to list
     public void addContact(Contact contact) {
-        this.contact = contact;
+        contacts.add(contact);
     }
 
+    // display all contacts
     public void display() {
-        if (contact != null)
-            contact.display();
-        else
-            System.out.println("No Contact");
-    }
 
-    // UC3 → edit (already exists)
-    public void editContact(String name) {
-        if (contact != null && contact.firstName.equals(name)) {
-            contact.city = "UpdatedCity";
-            contact.phone = "0000000000";
-        }
-    }
-
-    // UC4 → NEW METHOD (Delete)
-    public void deleteContact(String name) {
-
-        if (contact != null && contact.firstName.equals(name)) {
-            contact = null; // delete contact
-            System.out.println("Contact Deleted");
+        if (contacts.isEmpty()) {
+            System.out.println("No Contacts");
         } else {
-            System.out.println("Contact Not Found");
+            for (Contact c : contacts) { // loop
+                c.display();
+            }
         }
     }
 }
