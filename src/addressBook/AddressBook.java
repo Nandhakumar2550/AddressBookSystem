@@ -2,6 +2,10 @@ package addressBook;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Collections;
+// NEW → sorting
+import java.util.Comparator;
+// NEW → custom compare
 
 public class AddressBook {
 
@@ -30,38 +34,15 @@ public class AddressBook {
             c.display();
     }
 
-    // UC9
-    public void viewByCity(String city) {
-        if (cityMap.containsKey(city))
-            for (Contact c : cityMap.get(city))
-                c.display();
-        else
-            System.out.println("No contacts in this city");
-    }
+    // UC11 → sort by name
+    public void sortByName() {
 
-    public void viewByState(String state) {
-        if (stateMap.containsKey(state))
-            for (Contact c : stateMap.get(state))
-                c.display();
-        else
-            System.out.println("No contacts in this state");
-    }
+        Collections.sort(contacts, new Comparator<Contact>() {
+            public int compare(Contact c1, Contact c2) {
+                return c1.firstName.compareToIgnoreCase(c2.firstName);
+            }
+        });
 
-    // UC10 → count by city
-    public void countByCity(String city) {
-
-        if (cityMap.containsKey(city))
-            System.out.println("Count in " + city + ": " + cityMap.get(city).size());
-        else
-            System.out.println("No contacts in this city");
-    }
-
-    // UC10 → count by state
-    public void countByState(String state) {
-
-        if (stateMap.containsKey(state))
-            System.out.println("Count in " + state + ": " + stateMap.get(state).size());
-        else
-            System.out.println("No contacts in this state");
+        System.out.println("Contacts sorted by name");
     }
 }
