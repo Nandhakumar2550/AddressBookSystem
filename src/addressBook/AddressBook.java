@@ -1,7 +1,5 @@
 package addressBook;
 
-import java.util.Scanner;
-
 public class AddressBook {
 
     Contact contact;
@@ -13,22 +11,24 @@ public class AddressBook {
     public void display() {
         if (contact != null)
             contact.display();
+        else
+            System.out.println("No Contact");
     }
 
-    // New Concept → Edit contact using name
+    // UC3 → edit (already exists)
     public void editContact(String name) {
+        if (contact != null && contact.firstName.equals(name)) {
+            contact.city = "UpdatedCity";
+            contact.phone = "0000000000";
+        }
+    }
+
+    // UC4 → NEW METHOD (Delete)
+    public void deleteContact(String name) {
 
         if (contact != null && contact.firstName.equals(name)) {
-
-            Scanner sc = new Scanner(System.in);
-
-            System.out.print("Enter New City: ");
-            contact.city = sc.nextLine();   // update field
-
-            System.out.print("Enter New Phone: ");
-            contact.phone = sc.nextLine(); // update field
-
-            System.out.println("Contact Updated");
+            contact = null; // delete contact
+            System.out.println("Contact Deleted");
         } else {
             System.out.println("Contact Not Found");
         }

@@ -30,13 +30,13 @@ public class AddressBookMain {
 
         ab.display();
 
-        // New Feature → Edit contact
-        System.out.print("\nEnter name to edit: ");
+        // UC4 → delete
+        System.out.print("\nEnter name to delete: ");
         String name = sc.nextLine();
 
-        ab.editContact(name);
+        ab.deleteContact(name);
 
-        System.out.println("\nAfter Edit:");
+        System.out.println("\nAfter Delete:");
         ab.display();
 
         sc.close();

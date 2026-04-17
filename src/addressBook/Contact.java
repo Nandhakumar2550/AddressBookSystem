@@ -20,6 +20,6 @@ public class Contact {
 
     // Method → display contact details
     public void display() {
-        System.out.println(firstName + " " + lastName);
+        System.out.println(firstName + " " + lastName + " " + city + " " + phone);
     }
 }
