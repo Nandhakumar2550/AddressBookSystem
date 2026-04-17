@@ -1,4 +1,4 @@
-
+package addressBook;
 public class Contact {
 
     String firstName, lastName, address, city, state, zip, phone, email;

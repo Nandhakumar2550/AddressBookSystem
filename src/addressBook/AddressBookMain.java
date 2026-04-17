@@ -1,4 +1,6 @@
-import java.util.Scanner; // New Concept → User input
+package addressBook;
+
+import java.util.Scanner;
 
 public class AddressBookMain {
 
@@ -8,7 +10,6 @@ public class AddressBookMain {
 
         System.out.println("Welcome to Address Book");
 
-        // Input → taking data from user
         System.out.print("Enter First Name: ");
         String first = sc.nextLine();
 
@@ -21,14 +22,21 @@ public class AddressBookMain {
         System.out.print("Enter Phone: ");
         String phone = sc.nextLine();
 
-        // Object Creation
         Contact c = new Contact(first, last, "", city, "", "", phone, "");
 
         AddressBook ab = new AddressBook();
 
-        // New Method Call → add contact
         ab.addContact(c);
 
+        ab.display();
+
+        // New Feature → Edit contact
+        System.out.print("\nEnter name to edit: ");
+        String name = sc.nextLine();
+
+        ab.editContact(name);
+
+        System.out.println("\nAfter Edit:");
         ab.display();
 
         sc.close();
