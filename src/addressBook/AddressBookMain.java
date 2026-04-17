@@ -1,23 +1,27 @@
 package addressBook;
 
 import java.util.Scanner;
+// UC2 → user input
 
 public class AddressBookMain {
 
     public static void main(String[] args) {
+        // main → program starts
 
         Scanner sc = new Scanner(System.in);
-        AddressBookSystem system = new AddressBookSystem(); // NEW
+
+        AddressBookSystem system = new AddressBookSystem();
+        // UC6 → manage multiple books
 
         System.out.print("Enter AddressBook Name: ");
         String bookName = sc.nextLine();
 
-        system.addAddressBook(bookName); // create book
+        system.addAddressBook(bookName);
 
-        AddressBook ab = system.getAddressBook(bookName); // get book
+        AddressBook ab = system.getAddressBook(bookName);
 
-        // add contacts (same as UC5)
         while (true) {
+            // UC5 → loop for multiple contacts
 
             System.out.print("Enter First Name: ");
             String first = sc.nextLine();
@@ -32,6 +36,7 @@ public class AddressBookMain {
             String phone = sc.nextLine();
 
             Contact c = new Contact(first, last, "", city, "", "", phone, "");
+            // create contact
 
             ab.addContact(c);
 
@@ -40,8 +45,8 @@ public class AddressBookMain {
                 break;
         }
 
-        System.out.println("\nContacts in " + bookName + ":");
         ab.display();
+        // display all contacts
 
         sc.close();
     }

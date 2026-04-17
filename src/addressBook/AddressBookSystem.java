@@ -1,20 +1,20 @@
 package addressBook;
 
-import java.util.HashMap; // New → Map
+import java.util.HashMap;
+// UC6 → multiple address books
 
 public class AddressBookSystem {
 
-    // NEW → Map to store multiple address books
     HashMap<String, AddressBook> books = new HashMap<>();
+    // map → name → AddressBook
 
-    // add new address book
     public void addAddressBook(String name) {
+        // UC6 → create new book
         books.put(name, new AddressBook());
-        System.out.println("AddressBook '" + name + "' created");
     }
 
-    // get address book by name
     public AddressBook getAddressBook(String name) {
+        // UC6 → get book
         return books.get(name);
     }
 }
