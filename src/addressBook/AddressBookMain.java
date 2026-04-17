@@ -14,7 +14,6 @@ public class AddressBookMain {
         String bookName = sc.nextLine();
 
         system.addAddressBook(bookName);
-
         AddressBook ab = system.getAddressBook(bookName);
 
         while (true) {
@@ -28,7 +27,7 @@ public class AddressBookMain {
             System.out.print("Enter City: ");
             String city = sc.nextLine();
 
-            System.out.print("Enter State: ");   // UC8 NEW
+            System.out.print("Enter State: ");
             String state = sc.nextLine();
 
             System.out.print("Enter Phone: ");
@@ -43,14 +42,13 @@ public class AddressBookMain {
                 break;
         }
 
-        ab.display();
+        // UC9 → view by city
+        System.out.print("\nEnter city to view: ");
+        ab.viewByCity(sc.nextLine());
 
-        // UC8 → search feature
-        System.out.print("\nSearch by City: ");
-        system.searchByCity(sc.nextLine());
-
-        System.out.print("\nSearch by State: ");
-        system.searchByState(sc.nextLine());
+        // UC9 → view by state
+        System.out.print("\nEnter state to view: ");
+        ab.viewByState(sc.nextLine());
 
         sc.close();
     }

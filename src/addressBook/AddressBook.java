@@ -1,19 +1,20 @@
 package addressBook;
 
 import java.util.ArrayList;
-// UC5 → collection
+import java.util.HashMap;
 
 public class AddressBook {
 
     ArrayList<Contact> contacts = new ArrayList<>();
-    // UC5 → store multiple contacts
+    // UC5 → list of contacts
+
+    // UC9 → maps for city & state
+    HashMap<String, ArrayList<Contact>> cityMap = new HashMap<>();
+    HashMap<String, ArrayList<Contact>> stateMap = new HashMap<>();
 
     public void addContact(Contact contact) {
-        // UC2 + UC7 → add with duplicate check
 
         for (Contact c : contacts) {
-            // UC7 → check duplicate
-
             if (c.equals(contact)) {
                 System.out.println("Duplicate Contact! Not Added");
                 return;
@@ -22,11 +23,15 @@ public class AddressBook {
 
         contacts.add(contact);
         System.out.println("Contact Added");
+
+        // UC9 → add to city map
+        cityMap.computeIfAbsent(contact.city, k -> new ArrayList<>()).add(contact);
+
+        // UC9 → add to state map
+        stateMap.computeIfAbsent(contact.state, k -> new ArrayList<>()).add(contact);
     }
 
     public void display() {
-        // UC2 → display all contacts
-
         if (contacts.isEmpty())
             System.out.println("No Contacts");
         else
@@ -34,30 +39,25 @@ public class AddressBook {
                 c.display();
     }
 
-    public void editContact(String name) {
-        // UC3 → edit contact
+    // UC9 → view persons by city
+    public void viewByCity(String city) {
 
-        for (Contact c : contacts) {
-            if (c.firstName.equals(name)) {
-                c.city = "UpdatedCity";
-                c.phone = "0000000000";
-                System.out.println("Contact Updated");
-                return;
-            }
+        if (cityMap.containsKey(city)) {
+            for (Contact c : cityMap.get(city))
+                c.display();
+        } else {
+            System.out.println("No contacts in this city");
         }
-        System.out.println("Contact Not Found");
     }
 
-    public void deleteContact(String name) {
-        // UC4 → delete contact
+    // UC9 → view persons by state
+    public void viewByState(String state) {
 
-        for (Contact c : contacts) {
-            if (c.firstName.equals(name)) {
-                contacts.remove(c);
-                System.out.println("Contact Deleted");
-                return;
-            }
+        if (stateMap.containsKey(state)) {
+            for (Contact c : stateMap.get(state))
+                c.display();
+        } else {
+            System.out.println("No contacts in this state");
         }
-        System.out.println("Contact Not Found");
     }
 }
