@@ -3,9 +3,7 @@ package addressBook;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Collections;
-// NEW → sorting
 import java.util.Comparator;
-// NEW → custom compare
 
 public class AddressBook {
 
@@ -36,13 +34,25 @@ public class AddressBook {
 
     // UC11 → sort by name
     public void sortByName() {
+        Collections.sort(contacts, (c1, c2) ->
+                c1.firstName.compareToIgnoreCase(c2.firstName));
+    }
 
-        Collections.sort(contacts, new Comparator<Contact>() {
-            public int compare(Contact c1, Contact c2) {
-                return c1.firstName.compareToIgnoreCase(c2.firstName);
-            }
-        });
+    // UC12 → sort by city
+    public void sortByCity() {
+        Collections.sort(contacts, (c1, c2) ->
+                c1.city.compareToIgnoreCase(c2.city));
+    }
 
-        System.out.println("Contacts sorted by name");
+    // UC12 → sort by state
+    public void sortByState() {
+        Collections.sort(contacts, (c1, c2) ->
+                c1.state.compareToIgnoreCase(c2.state));
+    }
+
+    // UC12 → sort by zip
+    public void sortByZip() {
+        Collections.sort(contacts, (c1, c2) ->
+                c1.zip.compareTo(c2.zip));
     }
 }

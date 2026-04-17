@@ -30,10 +30,13 @@ public class AddressBookMain {
             System.out.print("Enter State: ");
             String state = sc.nextLine();
 
+            System.out.print("Enter Zip: ");   // UC12 NEW
+            String zip = sc.nextLine();
+
             System.out.print("Enter Phone: ");
             String phone = sc.nextLine();
 
-            Contact c = new Contact(first, last, "", city, state, "", phone, "");
+            Contact c = new Contact(first, last, "", city, state, zip, phone, "");
 
             ab.addContact(c);
 
@@ -42,8 +45,17 @@ public class AddressBookMain {
                 break;
         }
 
-        // UC11 → sort and display
-        ab.sortByName();
+        // UC12 → sorting options
+        System.out.println("\nSort by City:");
+        ab.sortByCity();
+        ab.display();
+
+        System.out.println("\nSort by State:");
+        ab.sortByState();
+        ab.display();
+
+        System.out.println("\nSort by Zip:");
+        ab.sortByZip();
         ab.display();
 
         sc.close();
