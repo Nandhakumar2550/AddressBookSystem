@@ -1,18 +1,36 @@
+import java.util.Scanner; // New Concept → User input
 
 public class AddressBookMain {
 
     public static void main(String[] args) {
 
+        Scanner sc = new Scanner(System.in);
+
         System.out.println("Welcome to Address Book");
 
-        // Object Creation → calling constructor
-        Contact c = new Contact(
-                "Nandha", "Kumar",
-                "Chennai", "Chennai", "TN",
-                "600001", "9876543210", "mail@gmail.com"
-        );
+        // Input → taking data from user
+        System.out.print("Enter First Name: ");
+        String first = sc.nextLine();
 
-        // Method Call → display data
-        c.display();
+        System.out.print("Enter Last Name: ");
+        String last = sc.nextLine();
+
+        System.out.print("Enter City: ");
+        String city = sc.nextLine();
+
+        System.out.print("Enter Phone: ");
+        String phone = sc.nextLine();
+
+        // Object Creation
+        Contact c = new Contact(first, last, "", city, "", "", phone, "");
+
+        AddressBook ab = new AddressBook();
+
+        // New Method Call → add contact
+        ab.addContact(c);
+
+        ab.display();
+
+        sc.close();
     }
 }
